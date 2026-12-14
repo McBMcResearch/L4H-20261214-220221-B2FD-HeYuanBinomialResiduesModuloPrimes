@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "b = 0 和 a = b 使前提失败。最小允许对为 (a,b) = (2,1)，例如可配 p = 3。",
+      "clause": "multipliers",
+      "conclusion": "每对满足严格次序的乘数都进入同一个余数分类，后面的素数和余数条件按原量词作用于该对。不变式中 0 ≤ u < a、0 ≤ v < b 给出 a 和 b 个进位取值。",
+      "definitions": "满足 0 < b < a 的整数 a、b 都是正整数，经自然数与非负整数间的标准对应逐个表示。对每个正指标 n，有 0 < bn < an。",
+      "dependencies": "使用自然数次序、乘法及自然数到整数的标准嵌入。",
+      "hypotheses": "第三节开头规定 a、b 为正整数且 a > b。Lean 的两个严格不等式恰好给出这些条件。",
+      "nonvacuity": "取 (a,b,p) = (2,1,3)，n = 1 给出余数 2。",
+      "quantifiers": "全称量化自然数 a、b、p，再通过蕴含将陈述限制到原问的允许三元组。a 与 b 可独立选取，只受 0 < b < a 的限制。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 22 行及 Target 第 4 行。参数范围由 He 与 Yuan 在第三节开头规定。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 且 a 为奇数时属于题域。p | b 仍允许。p = 0、1 和合数不满足素数前提，p | a 不满足互素前提。",
+      "clause": "prime-coprime-modulus",
+      "conclusion": "两个源假设都被保留。素数条件支持逐位同余并保证 p 进制可用，互素条件确定原问的分类范围。",
+      "definitions": "素数 p 的正因子只有 1 与 p，故 gcd(p,a) = 1 当且仅当 p ∤ a。Nat.Prime p 同时保证 p ≥ 2。",
+      "dependencies": "使用自然数的素性、整除及最大公因数，并用刊文引理 2.1 的 Lucas 定理。",
+      "hypotheses": "第三节的互素条件只涉及上指标乘数 a。Lucas 定理所需条件是 p 为素数。对冻结题域另保留 p ∤ a。",
+      "nonvacuity": "取 (a,b,p) = (3,2,2)，满足 p ∤ a 且 p | b。指标 1 和 3 的系数分别为 3 和 84，产生余数 1 和 0。",
+      "quantifiers": "对每个允许的 a、b，遍历满足条件的全部素数 p。p 在选择余数、正指标和有界见证之前固定。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 5 行及 Target 第 4 行。He 与 Yuan 用 gcd 表述参数限制，并在引理 2.1 回顾 Lucas 的同余。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时得到 binom(a,b)。某一位的下标大于上标即足以使整个系数模 p 为零。",
+      "clause": "zero-shift-coefficient",
+      "conclusion": "两个乘积给出原式的精确上下指标。两个平移都取零，逐位计算 an 与 bn 可以从零进位开始。任一数位下标大于上标时按零计，符合 Lucas 因子的二项式系数约定。",
+      "definitions": "第三节先用 an + α、bn + β 定义 A(a,b; α,β; p)，然后约定 α = β = 0 时简写 A(a,b)。Nat.choose 的第一个参数是上指标，第二个参数是下指标。",
+      "dependencies": "使用自然数乘法与 Nat.choose。Lucas 因子保留原问题的上下指标顺序。",
+      "hypotheses": "a、b 满足 0 < b < a，且所用指标为正自然数。固定 p 仍是集合定义的一部分。",
+      "nonvacuity": "取 (a,b,p) = (3,2,2) 和 n = 3，二进制的 9 与 6 在低位产生上标 0、下标 1 的 Lucas 因子，故确实得到余数 0。",
+      "quantifiers": "对固定 (a,b,p) 和每个选取的 n，研究同一零平移二项式系数。右侧把索引换成 m 并保留同一组乘数和模数。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 5 至 7 行及 Target 第 6 行。He 与 Yuan 的第 3.5 题使用一般平移并问非零见证，第 3.6 题使用上述零平移集合。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 与 r = p−1 均在范围内，r = p 被严格上界排除。p = 2 时遍历 0 和 1。",
+      "clause": "canonical-residue",
+      "conclusion": "检验每个 r 的成员资格便确定整个集合。模 p 的同一类不会被重复计数。",
+      "definitions": "每个模 p 的整数类恰有一个标准代表元 0 ≤ r < p。自然数已强制其下界为零，r < p 给出严格上界。",
+      "dependencies": "用正模数的欧几里得除法及标准余数的唯一性。",
+      "hypotheses": "p ≥ 2。对任何自然数 C，C % p 落在该区间内，且在该区间内有 C % p = r 当且仅当 C ≡ r（模 p）。",
+      "nonvacuity": "在 (a,b,p) = (3,2,2) 中，两个允许的 r 分别由 n = 3、n = 1 实现。",
+      "quantifiers": "每个允许三元组都有关于 r 的内层全称量词。r 固定后才在等价的两侧寻找各自的正指标。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 9 行及 Target 第 5 行。He 与 Yuan 的集合位于模 p 剩余类环，推论 3.4 明列代表元 0 到 p−1。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 在范围内。n = 0 虽给出 binom(0,0) = 1，仍被正性条件排除。",
+      "clause": "positive-membership",
+      "conclusion": "一个见证已足以表示出现。因为 p ≥ 2 且 n > 0，指标 n p^j 随非负整数 j 严格增长，同一余数因此等价于可在无穷多个正指标处出现。分类只需这条无界正整数存在式。",
+      "definitions": "集合成员 r 对应某个正整数 n 的零平移系数同余于 r。将 n 表为自然数后，0 < n 保留索引下界，% p = r 用标准余数表示成员关系。",
+      "dependencies": "使用 Nat.choose、自然数余数及正性。Remark 3.2 的乘幂保持性来自引理 2.2。乘以 p 的幂在两个指标的低位添加同样数目的零，新增的数位因子均为 1。",
+      "hypotheses": "引理 3.1 的证明显式为集合成员选取正整数索引。由 Remark 3.2，n > 0 时所有 n p^j 也为正并保持余数。",
+      "nonvacuity": "取 (a,b,p,r) = (4,2,5,4)，n = 3 时 binom(12,6) = 924，余数为 4。",
+      "quantifiers": "对给定的 (a,b,p,r)，左侧存在一个可以随该四元组变化的 n。n 只受严格正性与余数条件约束。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 7 行及 Target 第 6 行。正整数成员定义和乘幂保持性见 He 与 Yuan 的引理 3.1 和 Remark 3.2。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空串以及全零串的 h 为假。m = 0 与 m = p^M 均被排除。最短路径不必以非零最高位结束，高位补零仍代表同一个整数。",
+      "clause": "strict-witness-window",
+      "conclusion": "原见证到达 h 为真的终态，该终态的余数为 (s·binom(u,v)) mod p。若一条路径在两个不同位置到达同一完整状态，可删去中间一段数位，从该状态继续读入相同后缀，终态保持不变。最短路径无重复状态，长度 L ≤ M−1。其数字串表示的 m 由终态 h 保证为正，又有 m < p^L ≤ p^(M−1) < p^M，因此严格落在 Lean 的见证区间并保有余数 r。",
+      "definitions": "令 M = 2abp。读入任一正整数见证的低位在前的 p 进制数字。状态 (u,v,s,h) 从 (0,0,1,false) 出发，分别记录两个乘法进位、Lucas 乘积的标准余数及是否读到非零数位。读入 0 ≤ d < p 时，对 u + ad 与 v + bd 除以 p，商为新进位 u′、v′，余数 i、j 为新输出数位。更新 s 为 s·binom(i,j) 模 p，更新 h 为 h 或 d ≠ 0。",
+      "dependencies": "用 p 进制展开、商余更新、有限状态图最短路径及 Lucas 定理。截断后余数的正确性在下一条由高位因子验证。",
+      "hypotheses": "读完 k 位时，低位整数 x 满足 0 ≤ x < p^k，所以 u = ⌊ax/p^k⌋ < a，v = ⌊bx/p^k⌋ < b。另有 0 ≤ s < p 和 h 的两个真值。因此固定三元组的状态数至多为 M。",
+      "nonvacuity": "取 (a,b,p) = (3,2,2)，M = 24，m = 1 与 m = 3 均在所要求的区间内，并给出两个不同的余数。",
+      "quantifiers": "对每个左侧成立的 (a,b,p,r) 构造一个正整数 m。m 可以随 r 变化，统一上界只依赖 a、b、p。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 13 行及 Target 第 7 行。显式界来自本次导入先前的独立评审，随后写入实施件。依据是 He 与 Yuan 所转述的 Lucas 定理。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4 /private/tmp/lean4human-trureturing-import.kWL1868m/sshx-runs-0777/b04eb8484968e9a3a768be75/attempt-1/result.json",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当前若有某一位 j > i，则 s 为零且保持为零。剩余高位可以给出零因子。若 u = v = 0，则高位因子为 1。",
+      "clause": "bounded-congruence",
+      "conclusion": "读完代表 m 的串后，u、v 为剩余高部，Lucas 给出 binom(am,bm) ≡ s·binom(u,v)（模 p）。这是完整状态的函数，与到达该状态所用的数字串长度无关。删段所得串保持终态，即保持这个余数，把它取为标准代表元便得到 Lean 的等式。",
+      "definitions": "若已读低位值为 x，添上第 k 位 d 后得到 x′ = x + dp^k。乘法的低 k 位保持，原高部加上 ad、bd 后取商余，分别给出新进位与第 k 位。因此状态的 s 正是乘积 ax、bx 的最低 k 个配对数位的 Lucas 因子乘积模 p。",
+      "dependencies": "用 Lucas 引理 2.1 的逐位公式及引理 2.2 的分块形式，最后由标准余数唯一性将整数同余换成自然数等式。",
+      "hypotheses": "应保留两个乘积读完时的高部，因为输入 m 的展开可能短于 am 或 bm 的展开。由 p 为素数，Lucas 定理可在第 k 位切开完整乘积。",
+      "nonvacuity": "取 (a,b,p,m) = (7,4,3,1)，只读一位后 u = 2、v = 1、s = 1，高位因子为 binom(2,1) = 2，得到的余数与 binom(7,4) % 3 一致。取 (4,2,5,2) 也只读一位，此时 u = 1、v = 0，而低位因子 binom(3,4) 为零，所得余数与 binom(8,4) % 5 一致。",
+      "quantifiers": "对给定 (a,b,p,r)，右侧的同一个 m 同时满足正性、严格上界及余数等式。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 13 行及 Target 第 8 行。刊文说明 Lucas 的公式及分块推论，高位终值的用法属于导入评审的构造。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可得到真子集，也可得到全部标准余数。合法三元组 (4,2,5) 中，Vsemirnov 的结论排除 2 和 3，n = 1、2、3 则给出 1、0、4。合法三元组 (3,2,2) 中两种余数都出现。",
+      "clause": "two-way-classification",
+      "conclusion": "左向右由 Lucas 状态不变式及最短路径压缩成立。右向左取 n = m，并使用正性与同一个余数等式。故遍历 1 ≤ m < p^(2abp) 并收集出现的标准余数，恰好输出原问的全集合。该显式界给出了统一终止的计算步骤。",
+      "definitions": "正向将无界的集合成员资格压缩为明确有限区间内的见证。反向把有限见证本身用作原集合的索引。对 r 从 0 到 p−1 执行判据可枚举恰好 A(a,b)。",
+      "dependencies": "正向使用严格见证窗和高位同余两条。反向直接展开成员定义。枚举只用有界自然数遍历、乘法、二项式系数和整除余数。",
+      "hypotheses": "原问的限制为 0 < b < a、素数 p、p ∤ a、两平移为零及正指标。有限判据检查每个标准余数，也覆盖定理 3.8 等给出的参数族之外的情形。",
+      "nonvacuity": "对 (4,2,5)，见证 1、2、3 都小于 5^80，判据既包含 {0,1,4} 中每个元素，也由反向蕴含排除 2、3。",
+      "quantifiers": "等价式在参数和 r 的全部全称量词及前提之内。左右分别存在见证，且共同使用同一组 a、b、p、r。",
+      "scope_and_credit": "逐字证据位于冻结 README 第 11 至 13 行及 Target 第 6 至 8 行。He 与 Yuan 提出原问并给出部分参数族。Vsemirnov 给出文中所引的排除结果。导入独立评审给出原问全参数的有限判据及数学论证。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=12 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=13",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be8a3f4c4e279b8596c17ecb7b025a8e3728007d9dcd5ebfe219767d0904b9bf",
+  "repository": "lean4human/L4H-20261214-220221-B2FD-HeYuanBinomialResiduesModuloPrimes",
+  "reviewer_operation": "site-review-MhzA-iLPIcXsMi0GZsp10u3FRr_XOgr8Zbuvq7isLU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-220221-B2FD-HeYuanBinomialResiduesModuloPrimes 对应管理对象 6b20676dfc3c521eec82b2fd。HTTP 200 的冻结审查回执正文与 review-context.json 相同，题号、修订 1、源提交及目标摘要与冻结清单和管理登记相符。冻结 README 第 1、5 至 14、18、22 行分别与登记的标题、陈述、来源及假设相同。上一轮实施请求、管理登记及其英文译文的共有文字字段一致，实施请求与登记中的双语核心文字逐字段相等。两个 leanStatement 字段解码后与 Target.lean 逐字节相同，包含末尾换行。重算 Target 的 SHA-256 得 f02504fac6737c9324a96bc786eb5d4b72a1cc2ef536a521fce57267ef446d93。\n\n固定期刊 PDF 的 SHA-256 为 41b9acbfa2d796542cd4564c8bafc242baed7bec59bd2d47d5100eca237dcfd5，与来源坐标一致。首页给出题名、卷期、页码及作者 Yuqing He、Pingzhi Yuan。印刷页 437 的第三节开头规定 a > b > 0、p 为素数且 gcd(p,a) = 1，并在 α = β = 0 时简记 A(a,b)。引理 3.1 的证明明确使用正整数指标。印刷页 438 的 Problem 3.6 问 “What are the elements of the set A(a, b)?” Remark 3.2 表明乘以 p 的任意次幂保持零平移余数，所以一次出现已足以代表无穷次出现。冻结题面的全部参数和标准余数都被保留。刊文原问请求确定集合，显式严格上界是实施件提出的有限答案形式。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10\n\n刊文引理 3.1 证明乘法封闭性，命题 3.3 在零平移下给出零可达，推论 3.4 给出原根可达时的完整余数集。定理 3.8 处理奇素数和其所列的同余、大小条件，命题 3.9 处理 b = 1、a = t p^α + 1 且 t,α > 0、p ∤ t 的族。命题 3.10 在原问题域内处理 (a,b) = (2,1) 和奇素数。它的字面陈述说 p 为素数，第三节的 p ∤ a 条件在此排除 p = 2。对 p = 2，中心二项式系数在正指标上恒为偶数，因为 binom(2n,n) = 2 binom(2n−1,n−1)。引言引用 M. Vsemirnov 的排除结果，零平移的 (4,2,5) 集合恰为 {0,1,4}，由 n = 2、1、3 验证这三个值都出现。登记将原问及部分结果归 He 与 Yuan、缺失余数实例归 Vsemirnov、逐位公式归 Lucas、统一有限判据归本次导入的先前独立评审。判据的公开文献优先权仍未核定。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=12 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=13 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=20 /private/tmp/lean4human-trureturing-import.kWL1868m/sshx-runs-0777/b04eb8484968e9a3a768be75/attempt-1/result.json\n\n上游固定提交 50f87a5ea580d2bba98f99482c9e322ec52522fe 的 Dossier、Library、Lean 源码、Blueprint 和 Golden 快照的 SHA-256 与 Git blob 标识均与登记身份一致。Dossier、Library 和 Blueprint 将上游定理定位在印刷页 431 定理 1.9 后的注记。源码第 33 至 34、451 行给出 ∀ k ≥ 3，存在正 n 使 ((k−1)n+1) ∤ binom(k²n,kn)，除数随见证变化。随附的 Solution.lean 调用这个结论，类型适用于该对角子问。冻结 Problem 3.6 对每个固定的素数分类全部余数，实施件提供该目标的数学论证，完整 Lean 证明仍待完成。本审查的证明对应核对为静态。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L33-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L455 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/sun-diagonal-binomial-nondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.md\n\n实际接受的格式用指定 remark3Item2 冻结回执核对。response.json 返回 HTTP 200，after.json 显示从请求修订 1 进入修订 2 的 submitted 状态，disclosure.json 记 outcome = accepted、httpStatus = 200。按键排序后紧凑 UTF-8 序列化，去掉 agentDisclosure 的请求摘要为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，响应 body 的摘要为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，均匹配披露回执。证据沿用已接受的字段和类型，包括双语纯文字 reading、review_scope、逐字条款对、逐条数学审计、supported 与 matches 枚举，以及本次审查实际使用的 agentDisclosure。",
+  "source_digest": "15e004bf1df093f5bd7d890e4b3b33ec28d7f1c57c4379027113b68beda67e63",
+  "target_id": "proposition"
+}
